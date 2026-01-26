@@ -103,13 +103,30 @@
 
 main:
     @ Initialize GP0 function
-    ldr r0, io_bank0_base
-    movs r1, #5
-    str r1, [r0, #0x04] @ GP0
+    ldr r0, io_bank0_base @ base address for writing
+    movs r1, #5           @ magic confguration value
+    movs r2, #GPIO0_CTRL  @initla offset for GP0
+    movs r3, #8          @ how many pins
+
+init_loop:
+    str r1, [r0, r2]
+    adds r2, r2, #8
+    subs r3, r3, #1
+    bne init_loop
+    @ str r1, [r0, #GPIO0_CTRL] @ GP0
+    @ str r1, [r0, #GPIO1_CTRL] @ GP1
+    @ str r1, [r0, #GPIO2_CTRL] @ GP2
+    @ str r1, [r0, #GPIO3_CTRL] @ GP3
+    @ str r1, [r0, #GPIO4_CTRL] @ GP4
+    @ str r1, [r0, #GPIO5_CTRL] @ GP5
+    @ str r1, [r0, #GPIO6_CTRL] @ GP6
+    @ str r1, [r0, #GPIO7_CTRL] @ GP7
 
     @ Enable Output on GP0
     ldr r0, sio_base
-    movs r1, #1
+    
+    @ movs r1, #255 
+    movs r1, 0xff 
     str r1, [r0, #GPIO_OE_SET]
 
 blink_loop:
