@@ -126,11 +126,10 @@ init_loop:
     ldr r0, sio_base
     
     @ movs r1, #255 
-    movs r1, 0xff 
-    str r1, [r0, #GPIO_OE_SET]
-
+    movs r1, #0xFF      @ enable GP0–GP7
+    str r1, [r0, #GPIO_OE_SET]  
 blink_loop:
-    str r1, [r0, #GPIO_OUT_XOR]
+    str r1, [r0, #GPIO_OUT]
 
     @ Delay
     ldr r2, =41666667 @ This shortcut is equivalent to storing a separate word
@@ -139,6 +138,10 @@ delay:
     subs r2, r2, #1
     bne delay
 
+    lsls r1, r1, #1
+    bne blink_loop
+
+    movs r1, #1        @ restart at GP0
     b blink_loop
 .align 2 @ after the program we can store some values that are too big
          @ to fit in our 8-bit register (and thus too big to be encoded)
